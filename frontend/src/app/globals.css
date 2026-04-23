@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary:    14 116 144;   /* teal-700 */
+    --color-secondary:  180 83 9;     /* gold-700  */
+    --color-surface:    253 252 247;  /* cream-50  */
+    --color-text:       15 23 42;     /* slate-900 */
+    --color-muted:      100 116 139;  /* slate-500 */
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --color-primary:    45 212 191;   /* teal-400  */
+    --color-secondary:  251 191 36;   /* gold-400  */
+    --color-surface:    15 23 42;     /* slate-900 */
+    --color-text:       241 245 249;  /* slate-100 */
+    --color-muted:      148 163 184;  /* slate-400 */
+  }
+
+  * { @apply border-slate-200 dark:border-slate-700; }
+
+  body {
+    @apply bg-cream-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-xl
+           bg-teal-700 text-white font-medium
+           hover:bg-teal-800 active:scale-95
+           transition-all duration-200 shadow-sm
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-xl
+           border border-teal-700 text-teal-700
+           hover:bg-teal-50 active:scale-95
+           transition-all duration-200
+           dark:border-teal-400 dark:text-teal-400 dark:hover:bg-teal-950;
+  }
+
+  .card {
+    @apply bg-white dark:bg-slate-800 rounded-2xl shadow-card
+           border border-slate-100 dark:border-slate-700
+           hover:shadow-card-hover transition-shadow duration-300;
+  }
+
+  .input {
+    @apply w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-600
+           bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100
+           placeholder:text-slate-400
+           focus:outline-none focus:ring-2 focus:ring-teal-500
+           transition-all duration-200;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .section-title {
+    @apply font-display text-4xl md:text-5xl font-semibold text-slate-800 dark:text-slate-100;
+  }
+
+  .glass {
+    @apply bg-white/70 dark:bg-slate-800/70 backdrop-blur-md
+           border border-white/30 dark:border-slate-700/30;
+  }
+}
+
+/* Arabesque decorative pattern */
+.arabesque-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%230f766e' stroke-width='0.5' stroke-opacity='0.08'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3Ccircle cx='30' cy='30' r='12'/%3E%3Cpath d='M30 10 L30 50 M10 30 L50 30 M15.86 15.86 L44.14 44.14 M44.14 15.86 L15.86 44.14'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Smooth scroll */
+html { scroll-behavior: smooth; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { @apply bg-slate-100 dark:bg-slate-800; }
+::-webkit-scrollbar-thumb { @apply bg-teal-400 rounded-full; }
